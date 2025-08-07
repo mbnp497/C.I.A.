@@ -1,0 +1,244 @@
+html_code_all_in_one = """
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>C.I.A.</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background: #222;
+      color: white;
+      padding: 1.5rem 0;
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      padding: 1rem;
+    }
+
+    .home {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .home button {
+      padding: 2rem 3rem;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      transition: background-color 0.3s;
+    }
+
+    .home button:nth-child(2) {
+      background-color: #28a745;
+    }
+
+    .home button:nth-child(3) {
+      background-color: #6c757d;
+    }
+
+    .home button:hover {
+      opacity: 0.9;
+    }
+
+    .tela {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      height: 70vh;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      overflow-y: auto;
+    }
+
+    .tela:not(.oculto) {
+      display: flex;
+    }
+
+    .tela h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .tela input {
+      padding: 1rem;
+      font-size: 1.2rem;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .voltar {
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background-color: #333;
+      color: white;
+      transition: background-color 0.3s;
+      align-self: flex-start;
+    }
+
+    .voltar:hover {
+      background-color: #555;
+    }
+
+    .chat-messages {
+      flex: 1;
+      width: 100%;
+      max-width: 600px;
+      background: #e9ecef;
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-y: auto;
+      text-align: left;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    .chat-messages p {
+      margin: 0.2rem 0;
+      padding: 0.4rem 0.6rem;
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      display: inline-block;
+      max-width: 90%;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>C.I.A.</h1>
+  </header>
+  <main>
+    <div class="home">
+      <button onclick="mostrarTela('chat')">Chat C.I.A.</button>
+      <button onclick="mostrarTela('planos')">Planos</button>
+      <button onclick="mostrarTela('config')">Configurações</button>
+    </div>
+
+    <section id="chat" class="tela oculto">
+      <h2>Chat C.I.A.</h2>
+      <input
+        type="text"
+        placeholder="Escreva aqui..."
+        onkeydown="if(event.key==='Enter') enviarMensagem()"
+        id="chatInput"
+      />
+      <div class="chat-messages" id="chatMessages"></div>
+      <button class="voltar" onclick="voltar()">🔙 Voltar</button>
+    </section>
+
+    <section id="planos" class="tela oculto">
+      <h2>Planos</h2>
+      <input
+        type="text"
+        placeholder="Escreva aqui..."
+        onkeydown="if(event.key==='Enter') enviarMensagemPlano()"
+        id="planosInput"
+      />
+      <div class="chat-messages" id="planosMessages"></div>
+      <button class="voltar" onclick="voltar()">🔙 Voltar</button>
+    </section>
+
+    <section id="config" class="tela oculto">
+      <h2>Configurações</h2>
+      <input
+        type="text"
+        placeholder="Escreva aqui..."
+        onkeydown="if(event.key==='Enter') enviarMensagemConfig()"
+        id="configInput"
+      />
+      <div class="chat-messages" id="configMessages"></div>
+      <button class="voltar" onclick="voltar()">🔙 Voltar</button>
+    </section>
+  </main>
+
+  <script>
+    function mostrarTela(id) {
+      document.querySelector('.home').style.display = 'none';
+      document.querySelectorAll('.tela').forEach(el => el.classList.add('oculto'));
+      document.getElementById(id).classList.remove('oculto');
+    }
+    function voltar() {
+      document.querySelector('.home').style.display = 'flex';
+      document.querySelectorAll('.tela').forEach(el => el.classList.add('oculto'));
+    }
+
+    function enviarMensagem() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if(msg !== '') {
+        adicionarMensagem('chatMessages', msg);
+        input.value = '';
+      }
+    }
+
+    function enviarMensagemPlano() {
+      const input = document.getElementById('planosInput');
+      const msg = input.value.trim();
+      if(msg !== '') {
+        adicionarMensagem('planosMessages', msg);
+        input.value = '';
+      }
+    }
+
+    function enviarMensagemConfig() {
+      const input = document.getElementById('configInput');
+      const msg = input.value.trim();
+      if(msg !== '') {
+        adicionarMensagem('configMessages', msg);
+        input.value = '';
+      }
+    }
+
+    function adicionarMensagem(containerId, mensagem) {
+      const container = document.getElementById(containerId);
+      const p = document.createElement('p');
+      p.textContent = mensagem;
+      container.appendChild(p);
+      container.scrollTop = container.scrollHeight;
+    }
+  </script>
+</body>
+</html>
+"""
+
+# Salvar o arquivo único index.html
+single_file_path = "/mnt/data/CIA_site_unico.html"
+with open(single_file_path, "w", encoding="utf-8") as f:
+    f.write(html_code_all_in_one)
+
+single_file_path
